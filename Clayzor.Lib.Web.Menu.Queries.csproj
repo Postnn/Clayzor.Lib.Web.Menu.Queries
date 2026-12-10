@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Clayzor.Lib.Web.Menu.Queries</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <InternalsVisibleTo Include="Clayzor.Lib.Web.Controls.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Clayzor.Lib.Entities\Clayzor.Lib.Entities.csproj" />
+    <ProjectReference Include="..\Clayzor.Lib.Web.Settings\Clayzor.Lib.Web.Settings.csproj" />
+    <ProjectReference Include="..\Clayzor.Lib.Web.Controls\Clayzor.Lib.Web.Controls.csproj" />
+  </ItemGroup>
+  <Import Project="$(SolutionDir)build\StyleGuard.targets" Condition="Exists('$(SolutionDir)build\StyleGuard.targets')" />
+</Project>
