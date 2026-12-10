@@ -90,6 +90,7 @@ public static class ClayInventoryFormHelp
         Register(new("Inventory/TerritorialEntity/TerritorialEntity_search.aspx"), "/TerritorialEntity/TerritorialEntity_search", "/TerritorialEntity/TerritorialEntity_search.aspx");
         Register(new("Inventory/TypeEquipment/TypeEquipmentMenu.aspx"), "/TypeEquipment/TypeEquipmentMenu", "/TypeEquipment/TypeEquipmentMenu.aspx");
         Register(new("Locations/Search.aspx"), "/Locations/Search", "/Locations/Search.aspx");
+        Register(new("Locations/LocationForm.aspx"), "/Locations/LocationForm", "/Locations/LocationForm.aspx");
         return routes;
     }
 }
