@@ -132,17 +132,26 @@ public static class InventoryMenuUrlBuilder
             return null;
         }
         if (IsHttp(value)) return value;
-        if (Uri.TryCreate(value, UriKind.Absolute, out var absolute))
+        // On Unix, System.Uri can classify a single-leading-slash web path as an absolute file URI.
+        var rootRelative = value[0] == '/' && (value.Length == 1 || value[1] is not ('/' or '\\'));
+        if (!rootRelative && Uri.TryCreate(value, UriKind.Absolute, out _))
         {
             error = "Разрешены только HTTP(S) и относительные адреса.";
             return null;
         }
-        if (!Uri.TryCreate(currentUri, UriKind.Absolute, out var baseUri))
+        if (!Uri.TryCreate(currentUri, UriKind.Absolute, out var baseUri)
+            || baseUri.Scheme is not ("http" or "https"))
         {
             error = "Не удалось определить базовый адрес приложения.";
             return null;
         }
-        return new Uri(baseUri, value).AbsoluteUri;
+        if (!Uri.TryCreate(baseUri, value, out var resolved)
+            || resolved.GetLeftPart(UriPartial.Authority) != baseUri.GetLeftPart(UriPartial.Authority))
+        {
+            error = "Разрешены только HTTP(S) и относительные адреса.";
+            return null;
+        }
+        return resolved.AbsoluteUri;
     }
 
     private static string AddQueryParameter(string url, string name, string value)
