@@ -3,6 +3,27 @@
 @using Clayzor.Lib.Web.Controls.Themes
 
 <div class="inventory-main-menu">
+    @if (_items.Count == 0)
+    {
+        <ClayPageHeader>
+            @if (_loading)
+            {
+                <div class="inventory-main-menu__loading" role="status">
+                    <MudProgressCircular Size="Size.Small" Indeterminate="true" />
+                    <span>Загрузка меню…</span>
+                </div>
+            }
+        </ClayPageHeader>
+    }
+    else
+    {
+        <ClayNavigationMenu Items="_items" Options="_options">
+            <AdditionalContent>
+                @Actions
+                <ClayFormActions Form="@ClayInventoryFormHelp.Find(Navigation.ToBaseRelativePath(Navigation.Uri))" />
+            </AdditionalContent>
+        </ClayNavigationMenu>
+    }
     @if (!string.IsNullOrWhiteSpace(_error))
     {
         <MudAlert Severity="Severity.Warning" Class="mb-2">
@@ -18,21 +39,5 @@
         <MudAlert Severity="Severity.Warning" Class="mb-2" ShowCloseIcon="true" CloseIconClicked="@(() => _reportError = null)">
             @_reportError
         </MudAlert>
-    }
-    @if (_loading && _items.Count == 0)
-    {
-        <div class="inventory-main-menu__loading" role="status">
-            <MudProgressCircular Size="Size.Small" Indeterminate="true" />
-            <span>Загрузка меню…</span>
-        </div>
-    }
-    else if (_items.Count > 0)
-    {
-        <ClayNavigationMenu Items="_items" Options="_options">
-            <AdditionalContent>
-                @Actions
-                <ClayFormActions Form="@ClayInventoryFormHelp.Find(Navigation.ToBaseRelativePath(Navigation.Uri))" />
-            </AdditionalContent>
-        </ClayNavigationMenu>
     }
 </div>
