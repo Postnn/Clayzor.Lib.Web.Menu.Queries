@@ -17,12 +17,8 @@
     }
     else
     {
-        <ClayNavigationMenu Items="_items" Options="_options">
-            <AdditionalContent>
-                @Actions
-                <ClayFormActions Form="@ClayInventoryFormHelp.Find(Navigation.ToBaseRelativePath(Navigation.Uri))" />
-            </AdditionalContent>
-        </ClayNavigationMenu>
+        <ClayNavigationMenu Items="_items" Options="_options" AdditionalContent="Actions" ShowFormActions="true"
+                            Form="@ClayInventoryFormHelp.Find(Navigation.ToBaseRelativePath(Navigation.Uri))" />
     }
     @if (!string.IsNullOrWhiteSpace(_error))
     {
